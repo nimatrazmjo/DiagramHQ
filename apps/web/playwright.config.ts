@@ -1,5 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// The studio editor targets desktop viewports; phones get /mobile. Only run the
+// flows that are meant to work on a phone in the mobile projects.
+const MOBILE_SPECS = /(auth|ai-copilot|flows-playback|mobile-companion)\.spec\.ts/;
+
 /**
  * DiagramHQ E2E Playwright Configuration
  * Includes automated video recording, tracing, and deterministic canvas testing.
@@ -61,10 +65,12 @@ export default defineConfig({
     },
     {
       name: 'Mobile Chrome',
+      testMatch: MOBILE_SPECS,
       use: { ...devices['Pixel 5'] },
     },
     {
       name: 'Mobile Safari',
+      testMatch: MOBILE_SPECS,
       use: { ...devices['iPhone 12'] },
     },
   ],

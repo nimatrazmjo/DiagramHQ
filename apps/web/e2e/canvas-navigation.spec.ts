@@ -31,24 +31,21 @@ test.describe('React Flow Studio Canvas Navigation & C4 Hierarchy', () => {
     const initialTransform = await viewport.getAttribute('style');
 
     // Click Zoom In
-    const zoomInBtn = page.locator('.react-flow__controls-zoomin');
-    await expect(zoomInBtn).toBeAttached();
-    await zoomInBtn.click({ force: true });
+    const zoomInBtn = page.getByTestId('zoom-in-btn');
+    await zoomInBtn.click();
     await page.waitForTimeout(300);
 
     const postZoomInTransform = await viewport.getAttribute('style');
     expect(postZoomInTransform).not.toEqual(initialTransform);
 
     // Click Zoom Out
-    const zoomOutBtn = page.locator('.react-flow__controls-zoomout');
-    await expect(zoomOutBtn).toBeAttached();
-    await zoomOutBtn.click({ force: true });
+    const zoomOutBtn = page.getByTestId('zoom-out-btn');
+    await zoomOutBtn.click();
     await page.waitForTimeout(300);
 
     // Click Fit View
-    const fitViewBtn = page.locator('.react-flow__controls-fitview');
-    await expect(fitViewBtn).toBeAttached();
-    await fitViewBtn.click({ force: true });
+    const fitViewBtn = page.getByTestId('fit-view-btn');
+    await fitViewBtn.click();
     await page.waitForTimeout(300);
   });
 
@@ -117,7 +114,7 @@ test.describe('React Flow Studio Canvas Navigation & C4 Hierarchy', () => {
     await expect(firstNode).toBeVisible();
 
     // Click node to select it
-    await firstNode.click({ position: { x: 30, y: 30 } });
+    await firstNode.click({ position: { x: 30, y: 60 } });
     await page.waitForTimeout(300);
 
     // Inspector should show the selected node details

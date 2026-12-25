@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { clickMoreMenuItem, openModelNavigator, showDiagram } from './helpers';
 
 test.describe('Canvas Drag-and-Drop, Node Creation & Connections', () => {
   test.beforeEach(async ({ page }) => {
@@ -40,9 +41,11 @@ test.describe('Canvas Drag-and-Drop, Node Creation & Connections', () => {
     const initialCount = await page.locator('.react-flow__node').count();
 
     // Click Add new application button in left sidebar
+    await openModelNavigator(page);
     const addAppBtn = page.locator('button[title="Add new application"]');
     await expect(addAppBtn).toBeVisible();
     await addAppBtn.click();
+    await showDiagram(page);
     await page.waitForTimeout(400);
 
     const finalCount = await page.locator('.react-flow__node').count();
@@ -53,9 +56,11 @@ test.describe('Canvas Drag-and-Drop, Node Creation & Connections', () => {
     const initialCount = await page.locator('.react-flow__node').count();
 
     // Click Add new database button in left sidebar
+    await openModelNavigator(page);
     const addDbBtn = page.locator('button[title="Add new database"]');
     await expect(addDbBtn).toBeVisible();
     await addDbBtn.click();
+    await showDiagram(page);
     await page.waitForTimeout(400);
 
     const finalCount = await page.locator('.react-flow__node').count();
@@ -68,7 +73,7 @@ test.describe('Canvas Drag-and-Drop, Node Creation & Connections', () => {
     expect(nodeCount).toBeGreaterThanOrEqual(2);
 
     // Click first node
-    await nodes.first().click({ position: { x: 30, y: 30 } });
+    await nodes.first().click({ position: { x: 30, y: 60 } });
     await page.waitForTimeout(300);
 
     // Switch to Connections tab in Inspector
@@ -102,8 +107,10 @@ test.describe('Canvas Drag-and-Drop, Node Creation & Connections', () => {
 
   test('deletes a selected node via the Inspector panel', async ({ page }) => {
     // Add a node first so we don't clear the starter template completely
+    await openModelNavigator(page);
     const addDbBtn = page.locator('button[title="Add new database"]');
     await addDbBtn.click();
+    await showDiagram(page);
     await page.waitForTimeout(300);
 
     const currentCount = await page.locator('.react-flow__node').count();
@@ -131,9 +138,7 @@ test.describe('Canvas Drag-and-Drop, Node Creation & Connections', () => {
       await dialog.accept();
     });
 
-    const resetBtn = page.getByRole('button', { name: /Reset/i });
-    await expect(resetBtn).toBeVisible();
-    await resetBtn.click();
+    await clickMoreMenuItem(page, 'Reset Canvas');
     await page.waitForTimeout(400);
 
     // Empty state should be visible

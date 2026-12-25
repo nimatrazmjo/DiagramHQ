@@ -23,7 +23,7 @@ test.describe('Studio Inspector Visibility on Selection and Background Click', (
     await expect(inspector).toBeHidden();
 
     // 2. Click the node on the canvas to select it
-    await firstNode.click({ position: { x: 30, y: 30 } });
+    await firstNode.click({ position: { x: 30, y: 60 } });
 
     // With a node selected, the right inspector panel MUST be visible
     await expect(inspector).toBeVisible();
@@ -36,7 +36,7 @@ test.describe('Studio Inspector Visibility on Selection and Background Click', (
     await expect(inspector).toBeHidden();
 
     // 4. Click the node again
-    await firstNode.click({ position: { x: 30, y: 30 } });
+    await firstNode.click({ position: { x: 30, y: 60 } });
 
     // Inspector MUST be shown again
     await expect(inspector).toBeVisible();

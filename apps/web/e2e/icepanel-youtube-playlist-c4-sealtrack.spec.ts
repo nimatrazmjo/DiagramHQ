@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { showDiagram } from './helpers';
 
 /**
  * Playwright E2E Test Suite:
@@ -81,6 +82,7 @@ async function addModelObjectFromSidebar(
   // Submit form
   const createBtn = page.getByRole('button', { name: /Create & Add/i });
   await createBtn.click();
+  await showDiagram(page);
 
   // Wait for node to be on canvas
   await page.waitForTimeout(300);
@@ -204,7 +206,7 @@ test.describe('IcePanel C4 Model YouTube Playlist - Seal Track Architecture Suit
 
     // Verify breadcrumb shows Containers level
     const breadcrumbLevel = page.locator('[data-testid="studio-breadcrumb-level"]');
-    await expect(breadcrumbLevel).toHaveText('Containers');
+    await expect(breadcrumbLevel).toHaveText('Containers & Apps');
 
     // Inside Seal Track, add the 4 deployable containers shown in Video 6:
     // 1. Web App Dashboard (JavaScript, Tailwind, D3)
@@ -249,7 +251,7 @@ test.describe('IcePanel C4 Model YouTube Playlist - Seal Track Architecture Suit
     const l1Btn = page.locator('[data-testid="c4-level-1-btn"]');
     await l1Btn.click();
 
-    await expect(breadcrumbLevel).toHaveText('Context');
+    await expect(breadcrumbLevel).toHaveText('System Context');
     // Verify Seal Track system node is still in Level 1
     await expect(page.locator('.react-flow__node:has-text("Seal Track")')).toBeVisible();
   });
@@ -317,7 +319,7 @@ test.describe('IcePanel C4 Model YouTube Playlist - Seal Track Architecture Suit
       await l2Btn.click();
     }
 
-    await expect(breadcrumbLevel).toHaveText('Containers');
+    await expect(breadcrumbLevel).toHaveText('Containers & Apps');
     await expect(page.locator('.react-flow__node:has-text("Core Backend API")')).toBeVisible();
   });
 

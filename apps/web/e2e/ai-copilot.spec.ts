@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { clickMoreMenuItem } from './helpers';
 
 /**
  * Playwright E2E: AI Architecture Copilot, Generation, Review & ADR Suite.
@@ -20,9 +21,7 @@ test.describe('AI Architecture Copilot, Generation, Review & ADR Suite', () => {
   });
 
   test('1. AI Architecture Copilot drawer opens, displays grounded context and pre-seeded prompt suggestions', async ({ page }) => {
-    const copilotBtn = page.locator('[data-testid="toggle-ai-copilot-btn"]');
-    await expect(copilotBtn).toBeVisible();
-    await copilotBtn.click();
+    await clickMoreMenuItem(page, 'AI Copilot');
 
     // Verify Copilot panel is displayed
     const panel = page.locator('[data-testid="ai-copilot-panel"]');
@@ -46,8 +45,7 @@ test.describe('AI Architecture Copilot, Generation, Review & ADR Suite', () => {
   });
 
   test('2. Submitting an architectural question in Copilot generates grounded response with citations', async ({ page }) => {
-    const copilotBtn = page.locator('[data-testid="toggle-ai-copilot-btn"]');
-    await copilotBtn.click();
+    await clickMoreMenuItem(page, 'AI Copilot');
 
     const panel = page.locator('[data-testid="ai-copilot-panel"]');
     await expect(panel).toBeVisible();
@@ -64,9 +62,9 @@ test.describe('AI Architecture Copilot, Generation, Review & ADR Suite', () => {
     // Verify user message appears in chat
     await expect(panel.locator(`text=${query}`)).toBeVisible();
 
-    // Wait for AI grounded response
-    const assistantResponses = panel.locator('.whitespace-pre-wrap');
-    await expect(assistantResponses).toHaveCount(2, { timeout: 5000 });
+    // Welcome message, user question, grounded response
+    const messages = panel.locator('.whitespace-pre-wrap');
+    await expect(messages).toHaveCount(3, { timeout: 5000 });
 
     // Verify citation badges
     const citations = panel.locator('button[aria-label^="Citation for"]');
@@ -78,9 +76,7 @@ test.describe('AI Architecture Copilot, Generation, Review & ADR Suite', () => {
   });
 
   test('3. Natural language architecture generation modal generates proposal card with metrics', async ({ page }) => {
-    const genBtn = page.locator('[data-testid="toggle-ai-generation-btn"]');
-    await expect(genBtn).toBeVisible();
-    await genBtn.click();
+    await clickMoreMenuItem(page, 'AI Architecture Generator');
 
     // Verify generation modal
     const modal = page.locator('[data-testid="ai-generation-modal"]');
@@ -122,7 +118,7 @@ test.describe('AI Architecture Copilot, Generation, Review & ADR Suite', () => {
     expect(initialNodesCount).toBeGreaterThan(0);
 
     // Open AI Generation modal
-    await page.locator('[data-testid="toggle-ai-generation-btn"]').click();
+    await clickMoreMenuItem(page, 'AI Architecture Generator');
     const modal = page.locator('[data-testid="ai-generation-modal"]');
     await expect(modal).toBeVisible();
 
@@ -146,9 +142,7 @@ test.describe('AI Architecture Copilot, Generation, Review & ADR Suite', () => {
   });
 
   test('5. AI Architecture Review agent runs pre-merge governance checks and displays audit verdict', async ({ page }) => {
-    const reviewBtn = page.locator('[data-testid="toggle-ai-review-btn"]');
-    await expect(reviewBtn).toBeVisible();
-    await reviewBtn.click();
+    await clickMoreMenuItem(page, 'Governance Review');
 
     // Verify review modal container
     const modal = page.locator('[data-testid="ai-architecture-review-modal"]');
@@ -176,9 +170,7 @@ test.describe('AI Architecture Copilot, Generation, Review & ADR Suite', () => {
   });
 
   test('6. Reviewing and accepting AI-drafted Architecture Decision Record (ADR)', async ({ page }) => {
-    const adrBtn = page.locator('[data-testid="toggle-ai-adr-btn"]');
-    await expect(adrBtn).toBeVisible();
-    await adrBtn.click();
+    await clickMoreMenuItem(page, 'Draft ADR');
 
     // Verify ADR modal container
     const modal = page.locator('[data-testid="ai-adr-modal"]');

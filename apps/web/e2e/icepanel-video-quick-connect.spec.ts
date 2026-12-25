@@ -15,7 +15,7 @@ test.describe('IcePanel Interactive Connection & Quick-Insert Suite (Video Repro
     // 1. Select the first node (e.g. DHS or primary system node)
     const node = page.locator('.react-flow__node').first();
     await expect(node).toBeVisible();
-    await node.click({ position: { x: 30, y: 30 } });
+    await node.click({ position: { x: 30, y: 60 } });
     await page.waitForTimeout(300);
 
     // Verify 4 connection handles exist (top, right, bottom, left)
@@ -26,11 +26,11 @@ test.describe('IcePanel Interactive Connection & Quick-Insert Suite (Video Repro
     expect(rightHandleBox).not.toBeNull();
     if (!rightHandleBox) return;
 
-    // 2. Drag from right handle 200px to the right onto empty canvas
+    // 2. Drag from right handle up onto empty canvas, away from other nodes' handles
     const startX = rightHandleBox.x + rightHandleBox.width / 2;
     const startY = rightHandleBox.y + rightHandleBox.height / 2;
-    const dropX = startX + 300;
-    const dropY = startY;
+    const dropX = startX + 30;
+    const dropY = startY - 150;
 
     await page.mouse.move(startX, startY);
     await page.mouse.down();
@@ -56,7 +56,7 @@ test.describe('IcePanel Interactive Connection & Quick-Insert Suite (Video Repro
     const initialEdgeCount = await page.locator('.react-flow__edge').count();
 
     const node = page.locator('.react-flow__node').first();
-    await node.click({ position: { x: 30, y: 30 } });
+    await node.click({ position: { x: 30, y: 60 } });
     await page.waitForTimeout(300);
 
     const rightHandle = node.locator('.react-flow__handle-right').first();
@@ -68,7 +68,7 @@ test.describe('IcePanel Interactive Connection & Quick-Insert Suite (Video Repro
 
     await page.mouse.move(startX, startY);
     await page.mouse.down();
-    await page.mouse.move(startX + 300, startY, { steps: 8 });
+    await page.mouse.move(startX + 30, startY - 150, { steps: 8 });
     await page.mouse.up();
     await page.waitForTimeout(400);
 
@@ -121,7 +121,7 @@ test.describe('IcePanel Interactive Connection & Quick-Insert Suite (Video Repro
     const initialNodeCount = await page.locator('.react-flow__node').count();
 
     const node = page.locator('.react-flow__node').first();
-    await node.click({ position: { x: 30, y: 30 } });
+    await node.click({ position: { x: 30, y: 60 } });
     await page.waitForTimeout(300);
 
     const topHandle = node.locator('.react-flow__handle-top').first();

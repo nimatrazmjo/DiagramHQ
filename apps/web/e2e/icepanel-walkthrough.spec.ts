@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { showDiagram } from './helpers';
 
 /**
  * IcePanel Walkthrough — "How to create a C4 diagram" (recorded).
@@ -67,6 +68,7 @@ async function addObject(
   }
 
   await page.getByRole('button', { name: /Create & Add/i }).click();
+  await showDiagram(page);
   await beat(page);
 }
 
@@ -114,6 +116,9 @@ test.describe('IcePanel Walkthrough — create a C4 diagram (recorded)', () => {
   });
 
   test('Build Allegheny County: Context → Containers → Components', async ({ page }) => {
+    // Deliberately paced for the recording
+    test.setTimeout(150_000);
+
     // ───────────────────────── Level 1 · System Context ─────────────────────────
     await openStudio(page);
     await expect(page.locator('[data-testid="c4-level-1-btn"]')).toBeVisible();
@@ -137,7 +142,7 @@ test.describe('IcePanel Walkthrough — create a C4 diagram (recorded)', () => {
     // ───────────────────────── Level 2 · Containers / Apps ──────────────────────
     await page.locator('.react-flow__node:has-text("Allegheny County")').first().click();
     await page.locator('[data-testid="c4-level-2-btn"]').click();
-    await expect(page.locator('[data-testid="studio-breadcrumb-level"]')).toHaveText('Containers');
+    await expect(page.locator('[data-testid="studio-breadcrumb-level"]')).toHaveText('Containers & Apps');
     await beat(page, 900);
 
     await addObject(page, { name: 'Colab', kind: 'application', tech: 'React', desc: 'Resident collaboration web app' });
@@ -174,7 +179,7 @@ test.describe('IcePanel Walkthrough — create a C4 diagram (recorded)', () => {
 
     // Back up the hierarchy to confirm the single model is preserved across views.
     await page.locator('[data-testid="c4-level-1-btn"]').click();
-    await expect(page.locator('[data-testid="studio-breadcrumb-level"]')).toHaveText('Context');
+    await expect(page.locator('[data-testid="studio-breadcrumb-level"]')).toHaveText('System Context');
     await expect(page.locator('.react-flow__node:has-text("Allegheny County")')).toBeVisible();
     await beat(page, 1200);
   });

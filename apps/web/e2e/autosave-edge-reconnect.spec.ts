@@ -16,11 +16,11 @@ test.describe('Studio Auto-Save & Edge/Arrow Reconnection', () => {
     // 3. Verify Cloud Studio mode badge & auto-save status indicator
     const modeBadge = page.locator('[data-testid="studio-mode-badge"]');
     await expect(modeBadge).toBeVisible();
-    await expect(modeBadge).toContainText('Cloud Studio');
+    await expect(modeBadge).toHaveAttribute('href', '/dashboard');
 
     const autosaveStatus = page.locator('[data-testid="autosave-status"]');
     await expect(autosaveStatus).toBeVisible();
-    await expect(autosaveStatus).toContainText(/Auto-saved|Saving/i);
+    await expect(autosaveStatus).toContainText(/Saved|Saving/);
 
     // 4. Select the first node by data-id and drag it
     const firstNode = page.locator('.react-flow__node').first();
@@ -47,16 +47,16 @@ test.describe('Studio Auto-Save & Edge/Arrow Reconnection', () => {
 
     // 5. Wait for debounced auto-save to complete
     await page.waitForTimeout(1200);
-    await expect(autosaveStatus).toContainText(/Auto-saved/i);
+    await expect(autosaveStatus).toContainText(/Saved/);
 
     const draggedCanvasX = parseFloat((await posIndicator.getAttribute('data-x')) || '0');
     const draggedCanvasY = parseFloat((await posIndicator.getAttribute('data-y')) || '0');
     expect(Math.abs(draggedCanvasX - initialCanvasX) + Math.abs(draggedCanvasY - initialCanvasY)).toBeGreaterThan(20);
 
-    // 6. Reload the page and verify auto-saved position was restored!
-    await page.reload();
+    // 6. Reopen without ?harness=1 (which reloads the demo graph) and verify the restore
+    await page.goto('/studio');
     await expect(page.locator('.react-flow')).toBeVisible({ timeout: 15000 });
-    await expect(autosaveStatus).toContainText(/Auto-saved/i, { timeout: 10000 });
+    await expect(autosaveStatus).toContainText(/Saved/, { timeout: 10000 });
 
     const restoredPos = page.locator(`[data-testid="node-pos-${nodeId}"]`);
     await expect(restoredPos).toBeAttached();
@@ -109,7 +109,7 @@ test.describe('Studio Auto-Save & Edge/Arrow Reconnection', () => {
 
           // Verify Auto-saved indicator is green
           const autosaveStatus = page.locator('[data-testid="autosave-status"]');
-          await expect(autosaveStatus).toContainText(/Auto-saved/i);
+          await expect(autosaveStatus).toContainText(/Saved/);
 
           // 4. Reload page and verify new arrow/connection is preserved from auto-save
           await page.reload();
@@ -132,6 +132,6 @@ test.describe('Studio Auto-Save & Edge/Arrow Reconnection', () => {
 
     const autosaveStatus = page.locator('[data-testid="autosave-status"]');
     await expect(autosaveStatus).toBeVisible();
-    await expect(autosaveStatus).toContainText(/Auto-saved/i);
+    await expect(autosaveStatus).toContainText(/Saved/);
   });
 });

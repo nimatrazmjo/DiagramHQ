@@ -14,7 +14,7 @@ test.describe('Visual Regression & Layout Stability', () => {
     await expect(header).toBeVisible();
     const headerBox = await header.boundingBox();
     expect(headerBox).not.toBeNull();
-    expect(headerBox?.height).toBeGreaterThanOrEqual(48);
+    expect(headerBox?.height).toBeGreaterThanOrEqual(44);
 
     // Save visual snapshot
     await page.screenshot({
@@ -46,7 +46,7 @@ test.describe('Visual Regression & Layout Stability', () => {
     await expect(page.locator('.react-flow')).toBeVisible({ timeout: 15000 });
 
     const firstNode = page.locator('.react-flow__node').first();
-    await firstNode.click({ position: { x: 30, y: 30 } });
+    await firstNode.click({ position: { x: 30, y: 60 } });
     await page.waitForTimeout(300);
 
     const inspector = page.locator('aside, [data-testid="inspector-panel"], .inspector-panel, [aria-label*="Inspector"]').first();

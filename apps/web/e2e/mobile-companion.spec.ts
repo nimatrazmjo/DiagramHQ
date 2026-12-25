@@ -199,7 +199,8 @@ test.describe('Mobile Web Companion & Responsive Governance Suite', () => {
     await page.goto('/studio');
     await expect(page.locator('.react-flow')).toBeVisible();
 
-    // Verify mobile companion link in header
+    // Mobile companion link lives in the header's more menu
+    await page.getByTestId('more-options-btn').click();
     const mobileLink = page.locator('[data-testid="link-mobile-companion"]');
     await expect(mobileLink).toBeVisible();
     await mobileLink.click();
