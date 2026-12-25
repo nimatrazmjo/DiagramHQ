@@ -166,8 +166,8 @@ describe('C4 Container UI Rendering & Drill-Down (F020)', () => {
 
       const html = renderWithFlow(React.createElement(C4SystemBoundaryNode, props));
       expect(html).toContain('data-testid="c4-system-boundary"');
-      expect(html).toContain('[System Boundary: Internet Banking System]');
-      expect(html).toContain('Core banking software system');
+      expect(html).toContain('Internet Banking System');
+      expect(html).toContain('>System<');
     });
   });
 

@@ -6,12 +6,6 @@ import {
   ModelNavRail,
   TechnologiesPage,
   DependenciesPage,
-  DomainsPage,
-  ObjectsPage,
-  FlowsPage,
-  ConnectionsPage,
-  TeamsPage,
-  HistoryPage,
   ModelViewLayout,
 } from './components/model';
 

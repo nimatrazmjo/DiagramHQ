@@ -307,7 +307,7 @@ describe('Web Canvas Implementation (F009 - Infinite Canvas)', () => {
       expect(nodeTypes.default).toBe(SystemNode);
     });
 
-    it('renders SystemNode with system icon, label, and description', () => {
+    it('renders SystemNode with label and type subtitle', () => {
       const html = renderToString(
         React.createElement(
           ReactFlowProvider,
@@ -330,8 +330,7 @@ describe('Web Canvas Implementation (F009 - Infinite Canvas)', () => {
       );
 
       expect(html).toContain('Core Banking System');
-      expect(html).toContain('Handles ledger transactions');
-      expect(html).toContain('System Boundary');
+      expect(html).toContain('>System<');
       expect(html).toContain('data-testid="system-node"');
     });
 
@@ -359,12 +358,12 @@ describe('Web Canvas Implementation (F009 - Infinite Canvas)', () => {
       );
 
       expect(html).toContain('Payment Service');
-      expect(html).toContain('Healthy');
-      expect(html).toContain('App Service');
+      expect(html).toContain('title="Healthy"');
+      expect(html).toContain('>App<');
       expect(html).toContain('data-testid="app-node"');
     });
 
-    it('renders StoreNode with cylinder icon, label, and kind', () => {
+    it('renders StoreNode as a cylinder with label and type subtitle', () => {
       const html = renderToString(
         React.createElement(
           ReactFlowProvider,
@@ -388,8 +387,8 @@ describe('Web Canvas Implementation (F009 - Infinite Canvas)', () => {
       );
 
       expect(html).toContain('Primary Postgres DB');
-      expect(html).toContain('PostgreSQL');
-      expect(html).toContain('Data Store');
+      expect(html).toContain('<ellipse');
+      expect(html).toContain('>Store<');
       expect(html).toContain('data-testid="store-node"');
     });
   });

@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import type { ObjectKind } from '@diagramhq/domain';
 
 export interface StudioLeftRailProps {
   onToggleSidebar: () => void;

@@ -58,7 +58,7 @@ describe('Person UI Rendering & Canvas Projection (F022)', () => {
   });
 
   describe('1. PersonNode Component Rendering', () => {
-    it('renders an internal Person with role, department, and actor badge', () => {
+    it('renders an internal Person with actor subtitle', () => {
       const props = createTestNodeProps('node-person-1', {
         label: 'Alice Engineer',
         role: 'Staff Platform Engineer',
@@ -71,15 +71,11 @@ describe('Person UI Rendering & Canvas Projection (F022)', () => {
       const html = renderWithFlow(React.createElement(PersonNode, props));
       expect(html).toContain('data-testid="person-node"');
       expect(html).toContain('Alice Engineer');
-      expect(html).toContain('[Role: Staff Platform Engineer]');
-      expect(html).toContain('[Dept: Infrastructure]');
-      expect(html).toContain('Actor');
-      expect(html).not.toContain('External Actor');
-      expect(html).toContain('alice@company.com');
-      expect(html).toContain('Oversees Kubernetes and cloud infra');
+      expect(html).toContain('>Actor<');
+      expect(html).not.toContain('External actor');
     });
 
-    it('renders an external Person with external badge and role', () => {
+    it('renders an external Person with external actor subtitle', () => {
       const props = createTestNodeProps('node-person-2', {
         label: 'Banking Customer',
         role: 'Account Holder',
@@ -90,18 +86,16 @@ describe('Person UI Rendering & Canvas Projection (F022)', () => {
       const html = renderWithFlow(React.createElement(PersonNode, props));
       expect(html).toContain('data-testid="person-node"');
       expect(html).toContain('Banking Customer');
-      expect(html).toContain('[Role: Account Holder]');
-      expect(html).toContain('External Actor');
-      expect(html).toContain('Personal banking customer with savings account');
+      expect(html).toContain('External actor');
     });
 
-    it('renders selected visual ring when selected is true', () => {
+    it('renders cyan selection border when selected is true', () => {
       const props = createTestNodeProps('node-person-3', {
         label: 'Security Analyst',
       }, true);
 
       const html = renderWithFlow(React.createElement(PersonNode, props));
-      expect(html).toContain('ring-pink-500/30');
+      expect(html).toContain('border-color:#2BB5E8');
     });
   });
 

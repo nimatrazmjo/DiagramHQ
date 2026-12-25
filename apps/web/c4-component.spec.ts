@@ -157,9 +157,8 @@ describe('C4 Component UI Rendering & L4 Code Mapping (F021)', () => {
 
       const html = renderWithFlow(React.createElement(C4ContainerBoundaryNode, props));
       expect(html).toContain('data-testid="c4-container-boundary"');
-      expect(html).toContain('[Container Boundary: API Gateway]');
-      expect(html).toContain('[NestJS / TypeScript]');
-      expect(html).toContain('Backend REST API application');
+      expect(html).toContain('API Gateway');
+      expect(html).toContain('App: NestJS / TypeScript');
     });
   });
 
