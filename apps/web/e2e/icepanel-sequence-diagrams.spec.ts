@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { clickMoreMenuItem } from './helpers';
 
 /**
  * Playwright E2E Test Suite:
@@ -31,6 +32,14 @@ test.describe('IcePanel Reimagined UML Sequence Diagrams Suite', () => {
 
     const loadGenNode = page.locator('.react-flow__node:has-text("Load Generator")');
     await expect(loadGenNode).toBeVisible();
+
+    const paymentGatewayNode = page.locator('.react-flow__node:has-text("Payment Gateway")');
+    await expect(paymentGatewayNode).toBeVisible();
+
+    const contextCount = await page.locator('.react-flow__node').count();
+
+    // Services live one C4 level below the context view
+    await page.getByTestId('c4-level-2-btn').click();
 
     const frontendNode = page.locator('.react-flow__node:has-text("Frontend")');
     await expect(frontendNode).toBeVisible();
@@ -68,12 +77,9 @@ test.describe('IcePanel Reimagined UML Sequence Diagrams Suite', () => {
     const currencyApiNode = page.locator('.react-flow__node:has-text("Currency Exchange API")');
     await expect(currencyApiNode).toBeVisible();
 
-    const paymentGatewayNode = page.locator('.react-flow__node:has-text("Payment Gateway")');
-    await expect(paymentGatewayNode).toBeVisible();
-
-    // Verify node count matches all 15 entities
-    const nodeCount = await page.locator('.react-flow__node').count();
-    expect(nodeCount).toBeGreaterThanOrEqual(15);
+    // Verify both levels together hold all 15 entities
+    const containerCount = await page.locator('.react-flow__node').count();
+    expect(contextCount + containerCount).toBeGreaterThanOrEqual(15);
 
     // Verify connections/edges rendered
     const edgeCount = await page.locator('.react-flow__edge').count();
@@ -128,9 +134,7 @@ test.describe('IcePanel Reimagined UML Sequence Diagrams Suite', () => {
     await page.goto('/studio?template=online-boutique');
 
     // 1. Mermaid modal
-    const mermaidBtn = page.locator('[data-testid="toggle-mermaid-btn"]');
-    await expect(mermaidBtn).toBeVisible();
-    await mermaidBtn.click();
+    await clickMoreMenuItem(page, 'Mermaid.js Code');
 
     const mermaidModal = page.locator('[data-testid="mermaid-modal"]');
     await expect(mermaidModal).toBeVisible();
@@ -149,9 +153,7 @@ test.describe('IcePanel Reimagined UML Sequence Diagrams Suite', () => {
     await expect(mermaidModal).not.toBeVisible();
 
     // 2. PlantUML modal
-    const plantumlBtn = page.locator('[data-testid="toggle-plantuml-btn"]');
-    await expect(plantumlBtn).toBeVisible();
-    await plantumlBtn.click();
+    await clickMoreMenuItem(page, 'PlantUML Code');
 
     const plantumlModal = page.locator('[data-testid="plantuml-modal"]');
     await expect(plantumlModal).toBeVisible();
@@ -170,9 +172,7 @@ test.describe('IcePanel Reimagined UML Sequence Diagrams Suite', () => {
   test('4. Tests Multi-Format diagram export (PNG, SVG, PDF, JSON)', async ({ page }) => {
     await page.goto('/studio?template=online-boutique');
 
-    const exportBtn = page.locator('[data-testid="toggle-export-btn"]');
-    await expect(exportBtn).toBeVisible();
-    await exportBtn.click();
+    await clickMoreMenuItem(page, 'Export (PNG, SVG, PDF)');
 
     const exportModal = page.locator('[data-testid="export-modal-container"]');
     await expect(exportModal).toBeVisible();
@@ -204,9 +204,7 @@ test.describe('IcePanel Reimagined UML Sequence Diagrams Suite', () => {
     await expect(page.locator('.react-flow')).toBeVisible();
 
     // Open Share Link modal
-    const shareBtn = page.locator('[data-testid="toggle-share-link-btn"]');
-    await expect(shareBtn).toBeVisible();
-    await shareBtn.click();
+    await clickMoreMenuItem(page, 'Share Public Link');
 
     const shareModal = page.locator('[data-testid="share-link-modal"]');
     await expect(shareModal).toBeVisible();

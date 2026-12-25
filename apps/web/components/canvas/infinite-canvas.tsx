@@ -367,7 +367,18 @@ function InfiniteCanvasContent({
   const isFullscreen = propIsFullscreen ?? storeIsFullscreen;
   const storeIsFocusMode = useCanvasStore((s) => s.isFocusMode);
   const isFocusMode = propIsFocusMode ?? storeIsFocusMode;
-  const selectedNodeIds = propSelectedNodeIds ?? storeSelectedNodeIds;
+  // The parent only tracks the primary node. Keep the full multi-selection from
+  // the store while it still contains that node; otherwise the parent wins.
+  const primaryNodeId = propSelectedNodeIds?.length === 1 ? propSelectedNodeIds[0] : undefined;
+  const isMultiSelection =
+    primaryNodeId !== undefined &&
+    storeSelectedNodeIds.length > 1 &&
+    storeSelectedNodeIds.includes(primaryNodeId);
+  const selectedNodeIds = isMultiSelection
+    ? storeSelectedNodeIds
+    : (propSelectedNodeIds ?? storeSelectedNodeIds);
+  const selectedNodeIdsRef = React.useRef(selectedNodeIds);
+  selectedNodeIdsRef.current = selectedNodeIds;
   const selectedEdgeIds = propSelectedEdgeIds ?? storeSelectedEdgeIds;
   const totalSelected = selectedNodeIds.length + selectedEdgeIds.length;
   const currentZoom = useCanvasStore((s) => s.viewport.zoom);
@@ -477,6 +488,19 @@ function InfiniteCanvasContent({
     },
     [onDrillIn],
   );
+
+  // Node drill buttons announce themselves through window events
+  useEffect(() => {
+    if (!onDrillIn) return;
+    const onSystemDrill = (e: Event) => onDrillIn((e as CustomEvent).detail.systemId);
+    const onApplicationDrill = (e: Event) => onDrillIn((e as CustomEvent).detail.applicationId);
+    window.addEventListener('system:drill-down', onSystemDrill);
+    window.addEventListener('application:drill-down', onApplicationDrill);
+    return () => {
+      window.removeEventListener('system:drill-down', onSystemDrill);
+      window.removeEventListener('application:drill-down', onApplicationDrill);
+    };
+  }, [onDrillIn]);
 
   const handleEdgeDoubleClick = useCallback((_event: React.MouseEvent, edge: Edge) => {
     setEditingEdgeId(edge.id);
@@ -2831,7 +2855,7 @@ function InfiniteCanvasContent({
         return;
       }
 
-      const curNodes = propSelectedNodeIdsRef.current ?? useCanvasStore.getState().selectedNodeIds;
+      const curNodes = selectedNodeIdsRef.current;
       const curEdges = propSelectedEdgeIdsRef.current ?? useCanvasStore.getState().selectedEdgeIds;
       const nodesChanged = curNodes.length !== nextNodeIds.length || curNodes.some((id, i) => id !== nextNodeIds[i]);
       const edgesChanged = curEdges.length !== nextEdgeIds.length || curEdges.some((id, i) => id !== nextEdgeIds[i]);
@@ -2853,8 +2877,17 @@ function InfiniteCanvasContent({
   );
 
   const handleNodeClick = useCallback(
-    (_event: React.MouseEvent, node: Node) => {
+    (event: React.MouseEvent, node: Node) => {
       setContextMenu(null);
+      if (event.shiftKey || event.metaKey || event.ctrlKey) {
+        const current = selectedNodeIdsRef.current;
+        const next = current.includes(node.id)
+          ? current.filter((id) => id !== node.id)
+          : [...current, node.id];
+        useCanvasStore.getState().setSelectedNodes(next);
+        onNodeSelectRef.current?.(next[0] ?? null);
+        return;
+      }
       useCanvasStore.getState().setSelectedNodes([node.id]);
       useCanvasStore.getState().setSelectedEdges([]);
       if (onNodeSelectRef.current) {
@@ -3007,7 +3040,7 @@ function InfiniteCanvasContent({
         fitView
       >
         <Background color="#334155" gap={20} size={1} />
-        {typeof window !== 'undefined' && <Controls className="hidden" />}
+        {typeof window !== 'undefined' && <Controls className="!hidden" />}
         {isMinimapVisible && (
           <div data-testid="minimap">
             <MiniMap
@@ -3037,7 +3070,7 @@ function InfiniteCanvasContent({
 
         {/* Active Mode & Selection Indicators */}
         {(isSpacePanning || isFocusMode || totalSelected > 0) ? (
-          <Panel position="top-left" className="m-3">
+          <Panel position="top-left" className="!mx-3 !mt-14">
             <div
               data-testid="canvas-status-badge"
               className="flex items-center gap-2 px-2.5 py-1.5 rounded-md bg-slate-900/90 border border-slate-700/80 shadow-md backdrop-blur-sm text-xs font-mono text-slate-300"
@@ -3229,7 +3262,7 @@ function InfiniteCanvasContent({
 
         {/* Bottom-Center Alignment Toolbar — shown for multi-selection (F014) */}
         {selectedNodeIds.length > 1 && (
-          <Panel position="bottom-center" className="mb-14 sm:mb-3">
+          <Panel position="bottom-center" className="!mb-32">
             <AlignmentToolbar
               onAlign={handleAlign}
               onDistribute={handleDistribute}
@@ -3243,7 +3276,7 @@ function InfiniteCanvasContent({
 
         {/* Bottom-Left Auto-Layout Menu — dedicated corner, whole-graph (F015, F141) */}
         {nodes.length > 1 && (
-          <Panel position="bottom-left" className="m-2 sm:m-3">
+          <Panel position="bottom-left" className="!ml-16 !mb-32">
             <LayoutMenu
               engines={listLayoutEngines()}
               onApply={handleApplyLayout}

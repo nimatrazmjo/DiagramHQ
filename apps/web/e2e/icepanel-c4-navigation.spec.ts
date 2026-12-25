@@ -115,4 +115,11 @@ test.describe('Phase D — IcePanel C4 Navigation & Views Model', () => {
       }
     }
   });
+
+  test('Node drill button opens the system child diagram', async ({ page }) => {
+    await page.goto('/studio?harness=1');
+    await page.getByTestId('system-drill-down-btn').first().click();
+    await expect(page.getByTestId('studio-breadcrumb-level')).toHaveText('Containers & Apps');
+    await expect(page.locator('.react-flow__node').first()).toBeVisible();
+  });
 });

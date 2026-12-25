@@ -67,11 +67,7 @@ export function AICopilotPanel({
       id: 'msg_welcome' as MessageId,
       role: 'assistant',
       content: `I'm your Architecture Copilot, grounded directly on this model. Ask me about dependencies, blast radius, flows, or system boundaries.`,
-      citations: context.objects.slice(0, 2).map((o) => ({
-        kind: 'object',
-        id: o.id,
-        name: o.name,
-      })),
+      citations: [],
       timestamp: new Date().toISOString(),
     },
   ]);
@@ -80,6 +76,13 @@ export function AICopilotPanel({
   const [isThinking, setIsThinking] = useState(false);
 
   if (!isOpen) return null;
+
+  // Derived at render: the panel mounts before the diagram has loaded
+  const welcomeCitations: AIChatMessage['citations'] = context.objects.slice(0, 2).map((o) => ({
+    kind: 'object',
+    id: o.id,
+    name: o.name,
+  }));
 
   const handleSend = (e: React.FormEvent) => {
     e.preventDefault();
@@ -186,6 +189,7 @@ export function AICopilotPanel({
       <div className="flex-1 overflow-y-auto p-5 space-y-4">
         {messages.map((msg) => {
           const isUser = msg.role === 'user';
+          const citations = msg.id === 'msg_welcome' ? welcomeCitations : msg.citations;
           return (
             <div
               key={msg.id}
@@ -201,16 +205,16 @@ export function AICopilotPanel({
                 <div className="whitespace-pre-wrap">{msg.content}</div>
 
                 {/* Grounded Citations */}
-                {!isUser && msg.citations && msg.citations.length > 0 && (
+                {!isUser && citations && citations.length > 0 && (
                   <div className="mt-3 pt-2 border-t border-slate-800/80">
                     <div className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider mb-1.5 flex items-center gap-1">
                       <span className="material-symbols-outlined text-[12px] text-cyan-400">
                         verified
                       </span>
-                      Grounded Model Citations ({msg.citations.length})
+                      Grounded Model Citations ({citations.length})
                     </div>
                     <div className="flex flex-wrap gap-1.5">
-                      {msg.citations.map((c, idx) => (
+                      {citations.map((c, idx) => (
                         <CitationBadge
                           key={`${c.id}-${idx}`}
                           citation={c}

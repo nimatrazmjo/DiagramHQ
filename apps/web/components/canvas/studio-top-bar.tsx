@@ -158,7 +158,7 @@ export function StudioTopBar({
           </button>
 
           {isMoreMenuOpen && (
-            <div className="absolute left-0 mt-1 w-56 rounded-xl bg-[#15181c] border border-white/[0.12] shadow-2xl p-1 z-50 text-xs text-[#e7e9ea] animate-in fade-in zoom-in-95 duration-100">
+            <div data-testid="more-options-menu" className="absolute left-0 mt-1 w-56 rounded-xl bg-[#15181c] border border-white/[0.12] shadow-2xl p-1 z-50 text-xs text-[#e7e9ea] animate-in fade-in zoom-in-95 duration-100">
               <div className="px-2 py-1 text-[10px] font-mono text-[#8b9196] uppercase tracking-wider">
                 Tools & Export
               </div>
@@ -297,6 +297,16 @@ export function StudioTopBar({
                 <span>📜</span>
                 <span>Draft ADR</span>
               </button>
+
+              <div className="my-1 border-t border-white/[0.08]" />
+              <Link
+                href="/mobile"
+                data-testid="link-mobile-companion"
+                className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-white/[0.08] flex items-center gap-2 transition-colors"
+              >
+                <span>📱</span>
+                <span>Mobile Companion</span>
+              </Link>
 
               <div className="my-1 border-t border-white/[0.08]" />
               <button

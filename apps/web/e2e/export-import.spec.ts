@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { clickMoreMenuItem } from './helpers';
 
 /**
  * Playwright E2E: Diagram Exports, Code Generation & Public Sharing Suite.
@@ -22,9 +23,7 @@ test.describe('Diagram Exports, Code Generation & Sharing Suite', () => {
   test('1. Multi-format export modal allows format switching with dynamic previews', async ({
     page,
   }) => {
-    const exportBtn = page.locator('[data-testid="toggle-export-btn"]');
-    await expect(exportBtn).toBeVisible();
-    await exportBtn.click();
+    await clickMoreMenuItem(page, 'Export (PNG, SVG, PDF)');
 
     // Verify modal container
     const modalContainer = page.locator('[data-testid="export-modal-container"]');
@@ -61,8 +60,7 @@ test.describe('Diagram Exports, Code Generation & Sharing Suite', () => {
   });
 
   test('2. Export configuration settings adjust resolution, theme, and title', async ({ page }) => {
-    const exportBtn = page.locator('[data-testid="toggle-export-btn"]');
-    await exportBtn.click();
+    await clickMoreMenuItem(page, 'Export (PNG, SVG, PDF)');
 
     const modalContainer = page.locator('[data-testid="export-modal-container"]');
     await expect(modalContainer).toBeVisible();
@@ -102,9 +100,7 @@ test.describe('Diagram Exports, Code Generation & Sharing Suite', () => {
   test('3. Mermaid.js diagram-as-code modal generates flowchart and sequence scripts', async ({
     page,
   }) => {
-    const mermaidBtn = page.locator('[data-testid="toggle-mermaid-btn"]');
-    await expect(mermaidBtn).toBeVisible();
-    await mermaidBtn.click();
+    await clickMoreMenuItem(page, 'Mermaid.js Code');
 
     // Modal container
     const mermaidModal = page.locator('[data-testid="mermaid-modal"]');
@@ -143,9 +139,7 @@ test.describe('Diagram Exports, Code Generation & Sharing Suite', () => {
   test('4. PlantUML diagram-as-code modal generates C4 syntax and allows copying', async ({
     page,
   }) => {
-    const plantumlBtn = page.locator('[data-testid="toggle-plantuml-btn"]');
-    await expect(plantumlBtn).toBeVisible();
-    await plantumlBtn.click();
+    await clickMoreMenuItem(page, 'PlantUML Code');
 
     // Modal container
     const plantumlModal = page.locator('[data-testid="plantuml-modal"]');
@@ -174,9 +168,7 @@ test.describe('Diagram Exports, Code Generation & Sharing Suite', () => {
   test('5. Public read-only share link modal generates URL with configuration options', async ({
     page,
   }) => {
-    const shareBtn = page.locator('[data-testid="toggle-share-link-btn"]');
-    await expect(shareBtn).toBeVisible();
-    await shareBtn.click();
+    await clickMoreMenuItem(page, 'Share Public Link');
 
     // Modal container
     const shareModal = page.locator('[data-testid="share-link-modal"]');
@@ -223,10 +215,7 @@ test.describe('Diagram Exports, Code Generation & Sharing Suite', () => {
     const initialCount = await nodes.count();
     expect(initialCount).toBeGreaterThan(0);
 
-    // Click Reset button in header
-    const resetBtn = page.getByRole('button', { name: /Reset/i });
-    await expect(resetBtn).toBeVisible();
-    await resetBtn.click();
+    await clickMoreMenuItem(page, 'Reset Canvas');
     await page.waitForTimeout(300);
 
     // Canvas should now be empty and show empty state prompt

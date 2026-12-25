@@ -15,7 +15,7 @@ test.describe('IcePanel Studio Inspector Parity (Phase C)', () => {
     // Select the first node on canvas
     const node = page.locator('.react-flow__node').first();
     await expect(node).toBeVisible();
-    await node.click({ position: { x: 30, y: 30 } });
+    await node.click({ position: { x: 30, y: 60 } });
 
     // Inspector opens
     await expect(inspector).toBeVisible();
@@ -54,7 +54,7 @@ test.describe('IcePanel Studio Inspector Parity (Phase C)', () => {
   test('renders Details tab with complete IcePanel 14-row structure', async ({ page }) => {
     const inspector = page.getByTestId('inspector-panel');
     const node = page.locator('.react-flow__node').first();
-    await node.click({ position: { x: 30, y: 30 } });
+    await node.click({ position: { x: 30, y: 60 } });
     await expect(inspector).toBeVisible();
 
     // Verify Details tab is selected
@@ -138,7 +138,7 @@ test.describe('IcePanel Studio Inspector Parity (Phase C)', () => {
   test('renders Connections tab with Quick Connect form and existing connection list', async ({ page }) => {
     const inspector = page.getByTestId('inspector-panel');
     const node = page.locator('.react-flow__node').first();
-    await node.click({ position: { x: 30, y: 30 } });
+    await node.click({ position: { x: 30, y: 60 } });
     await expect(inspector).toBeVisible();
 
     const connectionsTab = inspector.getByRole('button', { name: /Connections/i });
@@ -169,7 +169,7 @@ test.describe('IcePanel Studio Inspector Parity (Phase C)', () => {
   test('renders History tab and allows logging audit notes', async ({ page }) => {
     const inspector = page.getByTestId('inspector-panel');
     const node = page.locator('.react-flow__node').first();
-    await node.click({ position: { x: 30, y: 30 } });
+    await node.click({ position: { x: 30, y: 60 } });
     await expect(inspector).toBeVisible();
 
     const historyTab = inspector.getByRole('button', { name: 'History' });

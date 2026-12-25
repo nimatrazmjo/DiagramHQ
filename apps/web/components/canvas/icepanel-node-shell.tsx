@@ -108,11 +108,13 @@ function Logo({ iconPath, fallbackGlyph, size }: { iconPath?: string; fallbackGl
 
 export function IcePanelNodeShell(props: IcePanelNodeShellProps): JSX.Element {
   const {
-    nodeId, testId, variant, title, subtitle, iconPath, fallbackGlyph,
+    nodeId, testId, variant, title, subtitle, fallbackGlyph,
     selected, isEditing, onRename, onDrill, drillTestId, status,
     minWidth, minHeight, cardRef, style, dim, highlight, overlays,
     boundaryUppercase, fontSize, className = '', dashed, onDoubleClick, children,
   } = props;
+  // Models may store icon names (e.g. 'payments') rather than image URLs.
+  const iconPath = props.iconPath && /[/:]/.test(props.iconPath) ? props.iconPath : undefined;
 
   const titleEl = (
     <EditableNodeLabel

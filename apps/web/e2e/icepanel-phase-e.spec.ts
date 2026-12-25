@@ -33,7 +33,7 @@ test.describe('Phase E — IcePanel Drafts, Technology Choices & Flows Polish', 
     // 1. Select a node on canvas to open Inspector
     const canvasNode = page.locator('.react-flow__node').first();
     await expect(canvasNode).toBeVisible();
-    await canvasNode.click({ position: { x: 30, y: 30 } });
+    await canvasNode.click({ position: { x: 30, y: 60 } });
 
     const inspector = page.locator('[data-testid="inspector-panel"]');
     await expect(inspector).toBeVisible();

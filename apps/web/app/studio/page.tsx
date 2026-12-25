@@ -90,6 +90,7 @@ import { ModelViewLayout } from '../../components/model';
 import { useDiagramAutosave, type SavedDiagramData } from '../../hooks/use-diagram-autosave';
 import { PreviewAffordance } from '../../lib/preview-flags';
 import {
+  getDefaultSystemId,
   getNodeC4Level,
   filterNodesByC4Level,
   filterEdgesByVisibleNodes,
@@ -471,10 +472,9 @@ export default function StudioPage(): JSX.Element {
           handleAscendTo(1, null);
         } else if (e.key === '2') {
           e.preventDefault();
-          const targetSystem =
-            (selectedNodeId ? currentNodesRef.current.find((n) => n.id === selectedNodeId && getNodeC4Level(n) === 1) : null) ??
-            currentNodesRef.current.find((n) => getNodeC4Level(n) === 1);
-          const defaultParent = parentHistory.find((p) => p.level === 1)?.id ?? targetSystem?.id ?? null;
+          const defaultParent =
+            parentHistory.find((p) => p.level === 1)?.id ??
+            getDefaultSystemId(currentNodesRef.current, selectedNodeId);
           handleAscendTo(2, defaultParent);
         } else if (e.key === '3') {
           e.preventDefault();
@@ -1519,7 +1519,9 @@ export default function StudioPage(): JSX.Element {
     setCurrentNodes((prev) => [...prev, ...newCanvasNodes]);
     setAiProposal((prev) => (prev ? { ...prev, status: 'applied' } : null));
     setIsAiGenerationOpen(false);
-  }, []);
+    // Generated containers have no parent system, so open the unscoped level that shows them
+    if (newCanvasNodes.some((n) => getNodeC4Level(n) === 2)) handleAscendTo(2, null);
+  }, [handleAscendTo]);
 
   const handleRunArchitectureReview = useCallback(() => {
     const report = runArchitectureReview(currentStudioModel);
@@ -2727,10 +2729,9 @@ export default function StudioPage(): JSX.Element {
               type="button"
               data-testid="c4-level-2-btn"
               onClick={() => {
-                const targetSystem =
-                  (selectedNodeId ? currentNodes.find((n) => n.id === selectedNodeId && getNodeC4Level(n) === 1) : null) ??
-                  currentNodes.find((n) => getNodeC4Level(n) === 1);
-                const defaultParent = parentHistory.find((p) => p.level === 1)?.id ?? targetSystem?.id ?? null;
+                const defaultParent =
+                  parentHistory.find((p) => p.level === 1)?.id ??
+                  getDefaultSystemId(currentNodes, selectedNodeId);
                 handleAscendTo(2, defaultParent);
               }}
               title="Level 2: Containers & Applications (Services, DBs, Queues)"

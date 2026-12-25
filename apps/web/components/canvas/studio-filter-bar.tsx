@@ -51,7 +51,7 @@ export function StudioFilterBar({
   return (
     <div
       ref={containerRef}
-      className="absolute bottom-3 left-3 z-20 flex flex-col gap-1.5 select-none animate-in fade-in slide-in-from-bottom-2 duration-150"
+      className="absolute bottom-14 left-3 z-20 flex flex-col gap-1.5 select-none animate-in fade-in slide-in-from-bottom-2 duration-150"
     >
       {/* Row 1: X-Ray Filter Glasses (IcePanel signature bottom filters) */}
       <div className="flex items-center gap-1 bg-[#15181c]/95 border border-white/[0.12] rounded-lg shadow-xl backdrop-blur-md p-1 text-xs">
