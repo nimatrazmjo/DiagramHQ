@@ -60,9 +60,6 @@ export function StudioTopBar({
   onResetCanvas,
   onImportJson,
   onExportJson,
-  onOpenIconCatalog,
-  onToggleFlowTrace,
-  isFlowPlaybackActive = false,
 }: StudioTopBarProps): JSX.Element {
   const [isMoreMenuOpen, setIsMoreMenuOpen] = useState(false);
   const moreMenuRef = useRef<HTMLDivElement>(null);

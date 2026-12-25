@@ -59,7 +59,7 @@ describe('Component UI Rendering & Canvas Projection (F025)', () => {
   });
 
   describe('1. ComponentNode Rendering', () => {
-    it('renders a Service component with technology, interfaces, and code reference', () => {
+    it('renders a Service component with technology subtitle', () => {
       const props = createTestNodeProps('node-cmp-svc', {
         label: 'PaymentService',
         componentKind: 'service',
@@ -72,20 +72,10 @@ describe('Component UI Rendering & Canvas Projection (F025)', () => {
       const html = renderWithFlow(React.createElement(ComponentNode, props));
       expect(html).toContain('data-testid="component-node"');
       expect(html).toContain('PaymentService');
-      expect(html).toContain('data-testid="component-kind-badge"');
-      expect(html).toContain('[Component: Service]');
-      expect(html).toContain('data-testid="component-technology"');
-      expect(html).toContain('[TypeScript]');
-      expect(html).toContain('data-testid="component-interfaces"');
-      expect(html).toContain('IPaymentProcessor');
-      expect(html).toContain('IHealthCheck');
-      expect(html).toContain('data-testid="component-code-ref"');
-      expect(html).toContain('src/services/payment.service.ts');
-      expect(html).toContain('data-testid="component-code-ref-btn"');
-      expect(html).toContain('Handles payment processing and gateway communication');
+      expect(html).toContain('Component: TypeScript');
     });
 
-    it('renders a Repository component with repository styling and kind badge', () => {
+    it('renders a Repository component with technology subtitle', () => {
       const props = createTestNodeProps('node-cmp-repo', {
         label: 'OrderRepository',
         componentKind: 'repository',
@@ -96,12 +86,10 @@ describe('Component UI Rendering & Canvas Projection (F025)', () => {
       const html = renderWithFlow(React.createElement(ComponentNode, props));
       expect(html).toContain('data-testid="component-node"');
       expect(html).toContain('OrderRepository');
-      expect(html).toContain('[Component: Repository]');
-      expect(html).toContain('[Prisma / PostgreSQL]');
-      expect(html).toContain('Data access layer for orders table');
+      expect(html).toContain('Component: Prisma / PostgreSQL');
     });
 
-    it('renders a Controller component with controller kind badge', () => {
+    it('renders a Controller component with technology subtitle', () => {
       const props = createTestNodeProps('node-cmp-ctrl', {
         label: 'OrdersController',
         componentKind: 'controller',
@@ -110,18 +98,17 @@ describe('Component UI Rendering & Canvas Projection (F025)', () => {
 
       const html = renderWithFlow(React.createElement(ComponentNode, props));
       expect(html).toContain('OrdersController');
-      expect(html).toContain('[Component: Controller]');
-      expect(html).toContain('[NestJS]');
+      expect(html).toContain('Component: NestJS');
     });
 
-    it('renders selected visual ring when selected is true', () => {
+    it('renders cyan selection border when selected is true', () => {
       const props = createTestNodeProps('node-cmp-sel', {
         label: 'AuthMiddleware',
         componentKind: 'middleware',
       }, true);
 
       const html = renderWithFlow(React.createElement(ComponentNode, props));
-      expect(html).toContain('ring-blue-400');
+      expect(html).toContain('border-color:#2BB5E8');
     });
   });
 

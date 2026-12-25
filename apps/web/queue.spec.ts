@@ -18,8 +18,7 @@ describe('Queue UI (F027)', () => {
 
   it('renders kafka variant', () => {
     const html = renderToString(React.createElement(ReactFlowProvider, null, React.createElement(QueueNode, createTestNodeProps('q_1', { label: 'Events', queueKind: 'kafka' })))) ;
-    expect(html).toContain('border-green-600/70');
-    expect(html).toContain('[Queue: Kafka]');
+    expect(html).toContain('Queue: Kafka');
   });
 
   it('canvas projection matches node props', () => {

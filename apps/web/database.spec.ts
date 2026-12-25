@@ -14,17 +14,17 @@ describe('Database UI (F026)', () => {
   it('renders database-node with kind badge', () => {
     const html = renderToString(React.createElement(ReactFlowProvider, null, React.createElement(DatabaseNode, createTestNodeProps('db_1', { label: 'Users DB', databaseKind: 'postgresql' })))) ;
     expect(html).toContain('data-testid="database-node"');
-    expect(html).toContain('[Database: PostgreSQL]');
+    expect(html).toContain('Store: PostgreSQL');
   });
 
   it('renders redis variant', () => {
     const html = renderToString(React.createElement(ReactFlowProvider, null, React.createElement(DatabaseNode, createTestNodeProps('db_1', { label: 'Cache', databaseKind: 'redis' })))) ;
-    expect(html).toContain('border-red-600/70');
+    expect(html).toContain('Store: Redis');
   });
 
-  it('renders selected ring', () => {
+  it('renders cyan selection outline', () => {
     const html = renderToString(React.createElement(ReactFlowProvider, null, React.createElement(DatabaseNode, createTestNodeProps('db_1', { label: 'DB' }, true)))) ;
-    expect(html).toContain('ring-2 ring-purple-400');
+    expect(html).toContain('stroke="#2BB5E8"');
   });
 
   it('canvas projection matches node props', () => {

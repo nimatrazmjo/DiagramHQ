@@ -49,13 +49,13 @@ export const INITIAL_DOMAINS: DomainItem[] = [
   },
 ];
 
-export function DomainsPage({ nodes = [] }: { nodes?: CanvasNode[] }): JSX.Element {
+export function DomainsPage(_props: { nodes?: CanvasNode[] }): JSX.Element {
   const [domains, setDomains] = useState<DomainItem[]>(INITIAL_DOMAINS);
   const [searchQuery, setSearchQuery] = useState('');
   const [isCreating, setIsCreating] = useState(false);
   const [newDomainName, setNewDomainName] = useState('');
   const [newDomainDesc, setNewDomainDesc] = useState('');
-  const [newDomainColor, setNewDomainColor] = useState('#0ea5e9');
+  const [newDomainColor] = useState('#0ea5e9');
 
   const filtered = domains.filter((d) =>
     d.name.toLowerCase().includes(searchQuery.toLowerCase()) ||

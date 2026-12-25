@@ -13,11 +13,11 @@ describe('InspectorPanel', () => {
     expect(html).toContain('data-testid="inspector-panel"');
   });
 
-  it('renders all major field sections (identity, ownership, technical)', () => {
+  it('renders the core detail rows (type, scope, status, owners, technology)', () => {
     const html = renderToString(<InspectorPanel objectId="obj-1" />);
-    expect(html).toContain('Identity');
-    expect(html).toContain('Ownership');
-    expect(html).toContain('Technical');
+    for (const row of ['Type', 'Scope', 'Belongs to', 'Status', 'Owners', 'Technology']) {
+      expect(html).toContain(`>${row}</span>`);
+    }
   });
 
   it('renders close button', () => {

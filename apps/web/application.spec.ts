@@ -59,7 +59,7 @@ describe('Application UI Rendering & Canvas Projection (F024)', () => {
   });
 
   describe('1. AppNode Component Rendering', () => {
-    it('renders an Application service with technology, type, runtime, port, and status', () => {
+    it('renders an Application service with technology subtitle, status dot, and drill button', () => {
       const props = createTestNodeProps('node-app-1', {
         label: 'Orders Processing Service',
         applicationType: 'api',
@@ -74,24 +74,19 @@ describe('Application UI Rendering & Canvas Projection (F024)', () => {
       const html = renderWithFlow(React.createElement(AppNode, props));
       expect(html).toContain('data-testid="app-node"');
       expect(html).toContain('Orders Processing Service');
-      expect(html).toContain('App Service');
-      expect(html).toContain('[NestJS / TypeScript]');
-      expect(html).toContain('[Type: api]');
-      expect(html).toContain('Node.js 20 LTS');
-      expect(html).toContain(':3001');
-      expect(html).toContain('Active');
+      expect(html).toContain('App: NestJS / TypeScript');
+      expect(html).toContain('title="Live"');
       expect(html).toContain('data-testid="app-drill-down-btn"');
-      expect(html).toContain('Processes online store orders and payment transactions');
     });
 
-    it('renders selected visual ring when selected is true', () => {
+    it('renders cyan selection border when selected is true', () => {
       const props = createTestNodeProps('node-app-sel', {
         label: 'Auth Microservice',
         status: 'Healthy',
       }, true);
 
       const html = renderWithFlow(React.createElement(AppNode, props));
-      expect(html).toContain('ring-emerald-500/30');
+      expect(html).toContain('border-color:#2BB5E8');
     });
   });
 

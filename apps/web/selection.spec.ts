@@ -141,7 +141,7 @@ describe('F011 — Object Selection', () => {
         )
       );
 
-      expect(selectedHtml).toContain('ring-2 ring-emerald-500');
+      expect(selectedHtml).toContain('border-color:#2BB5E8');
 
       const unselectedHtml = renderToString(
         React.createElement(
@@ -161,7 +161,7 @@ describe('F011 — Object Selection', () => {
         )
       );
 
-      expect(unselectedHtml).not.toContain('ring-2 ring-emerald-500');
+      expect(unselectedHtml).not.toContain('border-color:#2BB5E8');
     });
 
     it('StoreNode renders highlighted active ring when selected', () => {
@@ -183,7 +183,7 @@ describe('F011 — Object Selection', () => {
         )
       );
 
-      expect(selectedHtml).toContain('ring-2 ring-purple-500');
+      expect(selectedHtml).toContain('stroke="#2BB5E8"');
 
       const unselectedHtml = renderToString(
         React.createElement(
@@ -203,7 +203,7 @@ describe('F011 — Object Selection', () => {
         )
       );
 
-      expect(unselectedHtml).not.toContain('ring-2 ring-purple-500');
+      expect(unselectedHtml).not.toContain('stroke="#2BB5E8"');
     });
   });
 

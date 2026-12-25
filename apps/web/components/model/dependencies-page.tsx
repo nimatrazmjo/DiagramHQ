@@ -15,7 +15,6 @@ export interface DependenciesPageProps {
 export function DependenciesPage({
   nodes,
   edges,
-  allModelObjects = [],
   onSelectNode,
   availableDomains = [
     { id: 'core', name: 'Core Platform' },

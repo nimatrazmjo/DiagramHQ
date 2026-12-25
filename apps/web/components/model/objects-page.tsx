@@ -12,7 +12,6 @@ export interface ObjectsPageProps {
 
 export function ObjectsPage({
   nodes,
-  allModelObjects = [],
   onSelectNode,
 }: ObjectsPageProps): JSX.Element {
   const [searchQuery, setSearchQuery] = useState('');

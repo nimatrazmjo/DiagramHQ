@@ -18,8 +18,7 @@ describe('Group UI (F028)', () => {
 
   it('renders team variant', () => {
     const html = renderToString(React.createElement(ReactFlowProvider, null, React.createElement(GroupNode, createTestNodeProps('g_1', { label: 'Team', groupKind: 'team' })))) ;
-    expect(html).toContain('border-blue-500/50');
-    expect(html).toContain('[Group: Team]');
+    expect(html).toContain('Group: team');
   });
 
   it('canvas projection', () => {

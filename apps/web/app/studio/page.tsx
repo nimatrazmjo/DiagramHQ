@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useCallback, useMemo, useEffect, useRef } from 'react';
-import Link from 'next/link';
 import {
   type CanvasNode,
   type CanvasEdge,
@@ -68,7 +67,6 @@ import {
   PresenceIndicators,
   CommentsPanel,
   PullRequestModal,
-  BranchBadge,
   BranchSelector,
   VersionTimeline,
   SnapshotDetailsModal,
@@ -812,7 +810,7 @@ export default function StudioPage(): JSX.Element {
         id: `vw-${Date.now()}` as ViewId,
         architectureId: (architectureId || 'arch-studio-init') as ArchitectureId,
         name: input.name,
-        kind: (input.kind || 'context') as any,
+        kind: (input.kind || 'context') as View['kind'],
         level: input.level || 1,
         filter: {},
         createdAt: new Date(),
@@ -2019,7 +2017,7 @@ export default function StudioPage(): JSX.Element {
               id: childViewId,
               architectureId: (architectureId || 'arch-studio-init') as ArchitectureId,
               name: childViewName,
-              kind: childKind as any,
+              kind: childKind,
               level: 2,
               filter: { parentId: nodeId },
               createdAt: new Date(),
@@ -2050,7 +2048,7 @@ export default function StudioPage(): JSX.Element {
               id: childViewId,
               architectureId: (architectureId || 'arch-studio-init') as ArchitectureId,
               name: childViewName,
-              kind: childKind as any,
+              kind: childKind,
               level: 3,
               filter: { parentId: nodeId },
               createdAt: new Date(),
