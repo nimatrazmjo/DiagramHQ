@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import type { CanvasNode, CanvasEdge } from '@diagramhq/domain';
 import {
+  getDefaultSystemId,
   getNodeC4Level,
   filterNodesByC4Level,
   filterEdgesByVisibleNodes,
@@ -208,6 +209,30 @@ describe('F142 — Real C4 Drill-Down and Containment Navigation', () => {
       expect(content).toContain('onDrillIn?: (nodeId: string) => void');
       expect(content).toContain('onDrillIn && (isSystem || isDrillableContainer)');
       expect(content).toContain('onDrillIn(node.id)');
+    });
+  });
+
+  describe('getDefaultSystemId', () => {
+    const orphan: CanvasNode = {
+      id: 'app-orphan',
+      type: 'app',
+      position: { x: 0, y: 0 },
+      data: { label: 'Orphan', kind: 'application' },
+    };
+
+    it('prefers the selected system, then the first system that owns containers', () => {
+      expect(getDefaultSystemId(testNodes, 'sys-email')).toBe('sys-email');
+      expect(getDefaultSystemId([testNodes[1]!, ...testNodes])).toBe('sys-saas');
+    });
+
+    it('returns null when no system owns a container, so unparented ones stay visible', () => {
+      const nodes = [testNodes[1]!, orphan];
+      expect(getDefaultSystemId(nodes)).toBeNull();
+      expect(filterNodesByC4Level(nodes, 2, getDefaultSystemId(nodes))).toEqual([orphan]);
+    });
+
+    it('falls back to the first system while there are no containers yet', () => {
+      expect(getDefaultSystemId([testNodes[0]!])).toBe('sys-saas');
     });
   });
 });

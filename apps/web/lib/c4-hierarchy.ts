@@ -83,3 +83,22 @@ export function filterEdgesByVisibleNodes(
     (e) => visibleNodeIds.has(e.source) && visibleNodeIds.has(e.target),
   );
 }
+
+/**
+ * Picks which system the Containers level opens into when none was drilled into.
+ * Returns null (show every container) when no system owns any container, so
+ * unparented containers stay reachable.
+ */
+export function getDefaultSystemId(
+  nodes: CanvasNode[],
+  selectedNodeId: string | null = null,
+): string | null {
+  const systems = nodes.filter((n) => getNodeC4Level(n) === 1);
+  const selected = systems.find((n) => n.id === selectedNodeId);
+  if (selected) return selected.id;
+
+  const containers = nodes.filter((n) => getNodeC4Level(n) === 2);
+  if (containers.length === 0) return systems[0]?.id ?? null;
+  const parentIds = new Set(containers.map((n) => n.data?.parentId));
+  return systems.find((n) => parentIds.has(n.id))?.id ?? null;
+}
