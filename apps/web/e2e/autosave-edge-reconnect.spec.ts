@@ -79,8 +79,7 @@ test.describe('Studio Auto-Save & Edge/Arrow Reconnection', () => {
     await expect(page.locator('.react-flow')).toBeVisible({ timeout: 15000 });
 
     const nodes = page.locator('.react-flow__node');
-    const nodeCount = await nodes.count();
-    expect(nodeCount).toBeGreaterThanOrEqual(2);
+    await expect(nodes.nth(1)).toBeVisible();
 
     // Initial edges count
     const initialEdgeCount = await page.locator('.react-flow__edge').count();

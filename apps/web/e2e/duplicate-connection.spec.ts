@@ -14,6 +14,8 @@ test.describe('Duplicate Connections from Source to Destination', () => {
     await page.goto('/studio?harness=1');
     await expect(page.locator('.react-flow')).toBeVisible({ timeout: 15000 });
 
+    // The harness diagram has 3 edges; wait for all before counting
+    await expect(page.locator('.react-flow__edge')).toHaveCount(3);
     const initialEdgeCount = await page.locator('.react-flow__edge').count();
     expect(initialEdgeCount).toBeGreaterThanOrEqual(1);
 
@@ -44,6 +46,8 @@ test.describe('Duplicate Connections from Source to Destination', () => {
     await page.goto('/studio?harness=1');
     await expect(page.locator('.react-flow')).toBeVisible({ timeout: 15000 });
 
+    // The harness diagram has 3 edges; wait for all before counting
+    await expect(page.locator('.react-flow__edge')).toHaveCount(3);
     const initialEdgeCount = await page.locator('.react-flow__edge').count();
 
     // Right-click the first edge pill badge to open edge context menu
@@ -70,6 +74,8 @@ test.describe('Duplicate Connections from Source to Destination', () => {
     await page.goto('/studio?harness=1');
     await expect(page.locator('.react-flow')).toBeVisible({ timeout: 15000 });
 
+    // The harness diagram has 3 edges; wait for all before counting
+    await expect(page.locator('.react-flow__edge')).toHaveCount(3);
     const initialEdgeCount = await page.locator('.react-flow__edge').count();
 
     // Click edge to select it
